@@ -1,0 +1,10 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Task Manager — Java Full Stack</title>
+<style>body{font-family:Arial;max-width:700px;margin:40px auto;padding:20px;background:#0f172a;color:#fff}input,button{padding:10px;border-radius:8px;border:0}button{background:#22c55e;color:#fff;cursor:pointer}li{margin:12px 0}</style></head>
+<body><h1>✅ Task Manager</h1><p>Java Backend REST API + Frontend UI. Backend runs locally on port 8080 (see README).</p>
+<input id="t" placeholder="New task"><button onclick="add()">Add Task</button><ul id="list"></ul>
+<script>
+let tasks=[{id:1,title:'Learn Spring Boot basics',status:'IN_PROGRESS'},{id:2,title:'Deploy project on GitHub',status:'DONE'}];
+function render(){document.getElementById('list').innerHTML=tasks.map(x=>`<li><b>${x.title}</b> — ${x.status}</li>`).join('')}
+function add(){let v=document.getElementById('t').value;if(v){tasks.push({id:Date.now(),title:v,status:'TODO'});render()}}
+render();
+</script></body></html>
